@@ -1,0 +1,31 @@
+{
+  "name": "juego-bolsa",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Juego para adivinar el rumbo de una acción a partir de un gráfico de velas",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "data:download": "tsx scripts/download-data.ts"
+  },
+  "dependencies": {
+    "lightweight-charts": "^4.2.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "tsx": "^4.19.2",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^3.2.4"
+  }
+}

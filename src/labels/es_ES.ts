@@ -1,0 +1,43 @@
+/** Etiquetas de interfaz en español de España (es_ES). */
+export const labels = {
+  appTitle: 'Financial Transurfing',
+  brandFinancial: 'FINANCIAL',
+  brandTransurfing: 'Transurfing',
+  gameTitle: '¿Hacia dónde va la bolsa?',
+  gameLead:
+    'Ves 250 sesiones de una acción anónima, con el último cierre normalizado a 100. Tienes 250 turnos, 10.000 USD y ninguna acción. Cada decisión avanza una sesión.',
+  loading: 'Cargando datos…',
+  errorLoad: 'No se han podido cargar los datos de las acciones.',
+  errorEmpty: 'Todavía no hay acciones con histórico suficiente en la base de datos local.',
+  cash: 'Efectivo',
+  shares: 'Acciones',
+  portfolio: 'Cartera',
+  lastClose: 'Último cierre',
+  sessionsLeft: 'Sesiones restantes',
+  buy: 'Comprar',
+  sell: 'Vender',
+  hold: 'HOLD',
+  surrender: 'ME RINDO',
+  playAgain: 'Otra partida',
+  revealTitle: 'Fin de la partida',
+  revealStock: 'Acción',
+  revealLookback: 'Histórico visible',
+  revealPlay: 'Periodo jugado',
+  revealResult: 'Resultado',
+  revealStart: 'Capital inicial',
+  revealEnd: 'Capital final',
+  bought: 'Compradas {qty} acciones a {price} (apertura).',
+  sold: 'Vendidas {qty} acciones a {price} (cierre).',
+  held: 'Has mantenido la posición. Pasa una sesión.',
+  liquidated: 'Se ha liquidado la cartera al último cierre.',
+  surrendered: 'Te has rendido. Se liquida la cartera y se revela la acción.',
+  noBuy: 'No hay efectivo suficiente para comprar.',
+  noSell: 'No hay acciones para vender.',
+  chartAria: 'Gráfico de velas de la acción anónima',
+  sessionTick: 'S{n}',
+  footerNote:
+    'Precios históricos diarios normalizados. La acción y las fechas se ocultan hasta el final de la partida.',
+  confirmSurrender: '¿Seguro que quieres rendirte y revelar la acción?',
+} as const
+
+export type Labels = typeof labels

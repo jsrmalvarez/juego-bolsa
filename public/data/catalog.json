@@ -1,0 +1,809 @@
+{
+  "generatedAt": "2026-12-27T19:44:18.103Z",
+  "source": "Yahoo Finance (directo o espejo yfinance)",
+  "lookbackSessions": 250,
+  "playSessions": 250,
+  "minSessions": 500,
+  "stocks": [
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "from": "1980-12-12",
+      "to": "2026-12-24",
+      "sessions": 11602,
+      "file": "stocks/AAPL.json"
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft Corp",
+      "from": "1986-03-13",
+      "to": "2026-12-24",
+      "sessions": 10276,
+      "file": "stocks/MSFT.json"
+    },
+    {
+      "symbol": "NVDA",
+      "name": "Nvidia Corp",
+      "from": "1999-01-22",
+      "to": "2026-12-24",
+      "sessions": 7025,
+      "file": "stocks/NVDA.json"
+    },
+    {
+      "symbol": "AMZN",
+      "name": "Amazon.Com Inc",
+      "from": "1997-05-15",
+      "to": "2026-12-24",
+      "sessions": 7450,
+      "file": "stocks/AMZN.json"
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "from": "2009-08-06",
+      "to": "2026-12-24",
+      "sessions": 4374,
+      "file": "stocks/AVGO.json"
+    },
+    {
+      "symbol": "META",
+      "name": "Meta Platforms, Inc.",
+      "from": "2012-05-18",
+      "to": "2026-12-24",
+      "sessions": 3672,
+      "file": "stocks/META.json"
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc.",
+      "from": "2004-08-19",
+      "to": "2026-12-24",
+      "sessions": 5624,
+      "file": "stocks/GOOGL.json"
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla, Inc.",
+      "from": "2010-06-29",
+      "to": "2026-12-24",
+      "sessions": 4149,
+      "file": "stocks/TSLA.json"
+    },
+    {
+      "symbol": "WMT",
+      "name": "Walmart Inc.",
+      "from": "1972-08-25",
+      "to": "2026-12-24",
+      "sessions": 13696,
+      "file": "stocks/WMT.json"
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron Technology, Inc.",
+      "from": "1984-06-01",
+      "to": "2026-12-24",
+      "sessions": 10725,
+      "file": "stocks/MU.json"
+    },
+    {
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices",
+      "from": "1980-03-17",
+      "to": "2026-12-24",
+      "sessions": 11790,
+      "file": "stocks/AMD.json"
+    },
+    {
+      "symbol": "CSCO",
+      "name": "Cisco Systems, Inc.",
+      "from": "1990-02-16",
+      "to": "2026-12-24",
+      "sessions": 9281,
+      "file": "stocks/CSCO.json"
+    },
+    {
+      "symbol": "ASML",
+      "name": "ASML Holding NV",
+      "from": "1995-03-15",
+      "to": "2026-12-24",
+      "sessions": 7999,
+      "file": "stocks/ASML.json"
+    },
+    {
+      "symbol": "PLTR",
+      "name": "Palantir Technologies Inc.",
+      "from": "2020-09-30",
+      "to": "2026-12-24",
+      "sessions": 1567,
+      "file": "stocks/PLTR.json"
+    },
+    {
+      "symbol": "COST",
+      "name": "Costco Wholesale Corp",
+      "from": "1986-07-09",
+      "to": "2026-12-24",
+      "sessions": 10195,
+      "file": "stocks/COST.json"
+    },
+    {
+      "symbol": "PANW",
+      "name": "Palo Alto Networks, Inc.",
+      "from": "2012-07-20",
+      "to": "2026-12-24",
+      "sessions": 3629,
+      "file": "stocks/PANW.json"
+    },
+    {
+      "symbol": "INTC",
+      "name": "Intel Corp",
+      "from": "1980-03-17",
+      "to": "2026-12-24",
+      "sessions": 11790,
+      "file": "stocks/INTC.json"
+    },
+    {
+      "symbol": "NFLX",
+      "name": "Netflix Inc",
+      "from": "2002-05-23",
+      "to": "2026-12-24",
+      "sessions": 6188,
+      "file": "stocks/NFLX.json"
+    },
+    {
+      "symbol": "TXN",
+      "name": "Texas Instruments Incorporated",
+      "from": "1972-06-01",
+      "to": "2026-12-24",
+      "sessions": 13756,
+      "file": "stocks/TXN.json"
+    },
+    {
+      "symbol": "CRWD",
+      "name": "CrowdStrike Holdings, Inc.",
+      "from": "2019-06-12",
+      "to": "2026-12-24",
+      "sessions": 1896,
+      "file": "stocks/CRWD.json"
+    },
+    {
+      "symbol": "AMGN",
+      "name": "Amgen Inc",
+      "from": "1983-06-17",
+      "to": "2026-12-24",
+      "sessions": 10967,
+      "file": "stocks/AMGN.json"
+    },
+    {
+      "symbol": "AMAT",
+      "name": "Applied Materials Inc",
+      "from": "1980-03-17",
+      "to": "2026-12-24",
+      "sessions": 11790,
+      "file": "stocks/AMAT.json"
+    },
+    {
+      "symbol": "LIN",
+      "name": "Linde plc",
+      "from": "1992-06-17",
+      "to": "2026-12-24",
+      "sessions": 8692,
+      "file": "stocks/LIN.json"
+    },
+    {
+      "symbol": "SHOP",
+      "name": "Shopify Inc.",
+      "from": "2015-05-20",
+      "to": "2026-12-24",
+      "sessions": 2918,
+      "file": "stocks/SHOP.json"
+    },
+    {
+      "symbol": "LRCX",
+      "name": "Lam Research Corp",
+      "from": "1984-05-04",
+      "to": "2026-12-24",
+      "sessions": 10744,
+      "file": "stocks/LRCX.json"
+    },
+    {
+      "symbol": "GILD",
+      "name": "Gilead Sciences Inc",
+      "from": "1992-01-22",
+      "to": "2026-12-24",
+      "sessions": 8794,
+      "file": "stocks/GILD.json"
+    },
+    {
+      "symbol": "ARM",
+      "name": "Arm Holdings plc",
+      "from": "2023-09-14",
+      "to": "2026-12-24",
+      "sessions": 824,
+      "file": "stocks/ARM.json"
+    },
+    {
+      "symbol": "PEP",
+      "name": "PepsiCo, Inc.",
+      "from": "1972-06-01",
+      "to": "2026-12-24",
+      "sessions": 13756,
+      "file": "stocks/PEP.json"
+    },
+    {
+      "symbol": "TMUS",
+      "name": "T-Mobile US, Inc.",
+      "from": "2007-04-19",
+      "to": "2026-12-24",
+      "sessions": 4954,
+      "file": "stocks/TMUS.json"
+    },
+    {
+      "symbol": "KLAC",
+      "name": "KLA Corporation",
+      "from": "1980-10-08",
+      "to": "2026-12-24",
+      "sessions": 11647,
+      "file": "stocks/KLAC.json"
+    },
+    {
+      "symbol": "QCOM",
+      "name": "Qualcomm Inc",
+      "from": "1991-12-13",
+      "to": "2026-12-24",
+      "sessions": 8820,
+      "file": "stocks/QCOM.json"
+    },
+    {
+      "symbol": "ADI",
+      "name": "Analog Devices, Inc.",
+      "from": "1980-03-17",
+      "to": "2026-12-24",
+      "sessions": 11790,
+      "file": "stocks/ADI.json"
+    },
+    {
+      "symbol": "APP",
+      "name": "Applovin Corporation",
+      "from": "2021-04-15",
+      "to": "2026-12-24",
+      "sessions": 1432,
+      "file": "stocks/APP.json"
+    },
+    {
+      "symbol": "ISRG",
+      "name": "Intuitive Surgical Inc.",
+      "from": "2000-06-16",
+      "to": "2026-12-24",
+      "sessions": 6671,
+      "file": "stocks/ISRG.json"
+    },
+    {
+      "symbol": "FTNT",
+      "name": "Fortinet, Inc.",
+      "from": "2009-11-18",
+      "to": "2026-12-24",
+      "sessions": 4301,
+      "file": "stocks/FTNT.json"
+    },
+    {
+      "symbol": "MRVL",
+      "name": "Marvell Technology, Inc.",
+      "from": "2000-06-30",
+      "to": "2026-12-24",
+      "sessions": 6661,
+      "file": "stocks/MRVL.json"
+    },
+    {
+      "symbol": "STX",
+      "name": "Seagate Technology Holdings PLC",
+      "from": "2002-12-11",
+      "to": "2026-12-24",
+      "sessions": 6048,
+      "file": "stocks/STX.json"
+    },
+    {
+      "symbol": "WDC",
+      "name": "Western Digital Corp.",
+      "from": "1978-10-31",
+      "to": "2026-12-24",
+      "sessions": 12137,
+      "file": "stocks/WDC.json"
+    },
+    {
+      "symbol": "VRTX",
+      "name": "Vertex Pharmaceuticals Inc",
+      "from": "1991-07-24",
+      "to": "2026-12-24",
+      "sessions": 8920,
+      "file": "stocks/VRTX.json"
+    },
+    {
+      "symbol": "PDD",
+      "name": "PDD Holdings Inc.",
+      "from": "2018-07-26",
+      "to": "2026-12-24",
+      "sessions": 2116,
+      "file": "stocks/PDD.json"
+    },
+    {
+      "symbol": "ADP",
+      "name": "Automatic Data Processing",
+      "from": "1980-03-17",
+      "to": "2026-12-24",
+      "sessions": 11790,
+      "file": "stocks/ADP.json"
+    },
+    {
+      "symbol": "SBUX",
+      "name": "Starbucks Corp",
+      "from": "1992-06-26",
+      "to": "2026-12-24",
+      "sessions": 8685,
+      "file": "stocks/SBUX.json"
+    },
+    {
+      "symbol": "BKNG",
+      "name": "Booking Holdings Inc.",
+      "from": "1999-03-31",
+      "to": "2026-12-24",
+      "sessions": 6978,
+      "file": "stocks/BKNG.json"
+    },
+    {
+      "symbol": "REGN",
+      "name": "Regeneron Pharmaceuticals Inc",
+      "from": "1991-04-02",
+      "to": "2026-12-24",
+      "sessions": 8999,
+      "file": "stocks/REGN.json"
+    },
+    {
+      "symbol": "ABNB",
+      "name": "Airbnb, Inc.",
+      "from": "2020-12-10",
+      "to": "2026-12-24",
+      "sessions": 1517,
+      "file": "stocks/ABNB.json"
+    },
+    {
+      "symbol": "MAR",
+      "name": "Marriott International",
+      "from": "1998-03-23",
+      "to": "2026-12-24",
+      "sessions": 7236,
+      "file": "stocks/MAR.json"
+    },
+    {
+      "symbol": "MRNA",
+      "name": "Moderna, Inc.",
+      "from": "2018-12-07",
+      "to": "2026-12-24",
+      "sessions": 2023,
+      "file": "stocks/MRNA.json"
+    },
+    {
+      "symbol": "CEG",
+      "name": "Constellation Energy Corporation",
+      "from": "2022-01-19",
+      "to": "2026-12-24",
+      "sessions": 1239,
+      "file": "stocks/CEG.json"
+    },
+    {
+      "symbol": "CMCSA",
+      "name": "Comcast Corp",
+      "from": "1980-03-17",
+      "to": "2026-12-24",
+      "sessions": 11790,
+      "file": "stocks/CMCSA.json"
+    },
+    {
+      "symbol": "CSX",
+      "name": "CSX Corporation",
+      "from": "1980-11-03",
+      "to": "2026-12-24",
+      "sessions": 11629,
+      "file": "stocks/CSX.json"
+    },
+    {
+      "symbol": "CTAS",
+      "name": "Cintas Corp",
+      "from": "1983-08-19",
+      "to": "2026-12-24",
+      "sessions": 10923,
+      "file": "stocks/CTAS.json"
+    },
+    {
+      "symbol": "MNST",
+      "name": "Monster Beverage Corporation",
+      "from": "1985-12-09",
+      "to": "2026-12-24",
+      "sessions": 10341,
+      "file": "stocks/MNST.json"
+    },
+    {
+      "symbol": "ADBE",
+      "name": "Adobe Inc.",
+      "from": "1986-08-13",
+      "to": "2026-12-24",
+      "sessions": 10170,
+      "file": "stocks/ADBE.json"
+    },
+    {
+      "symbol": "SNPS",
+      "name": "Synopsys Inc",
+      "from": "1992-02-26",
+      "to": "2026-12-24",
+      "sessions": 8770,
+      "file": "stocks/SNPS.json"
+    },
+    {
+      "symbol": "MDLZ",
+      "name": "Mondelez International, Inc.",
+      "from": "2001-06-13",
+      "to": "2026-12-24",
+      "sessions": 6422,
+      "file": "stocks/MDLZ.json"
+    },
+    {
+      "symbol": "HLT",
+      "name": "Hilton Worldwide Holdings Inc.",
+      "from": "2013-12-12",
+      "to": "2026-12-24",
+      "sessions": 3278,
+      "file": "stocks/HLT.json"
+    },
+    {
+      "symbol": "MELI",
+      "name": "Mercado Libre, Inc",
+      "from": "2007-08-10",
+      "to": "2026-12-24",
+      "sessions": 4875,
+      "file": "stocks/MELI.json"
+    },
+    {
+      "symbol": "GM",
+      "name": "General Motors Company",
+      "from": "2010-11-18",
+      "to": "2026-12-24",
+      "sessions": 4049,
+      "file": "stocks/GM.json"
+    },
+    {
+      "symbol": "DASH",
+      "name": "DoorDash, Inc.",
+      "from": "2020-12-09",
+      "to": "2026-12-24",
+      "sessions": 1518,
+      "file": "stocks/DASH.json"
+    },
+    {
+      "symbol": "CDNS",
+      "name": "Cadence Design Systems",
+      "from": "1987-06-10",
+      "to": "2026-12-24",
+      "sessions": 9962,
+      "file": "stocks/CDNS.json"
+    },
+    {
+      "symbol": "INTU",
+      "name": "Intuit Inc",
+      "from": "1993-03-12",
+      "to": "2026-12-24",
+      "sessions": 8506,
+      "file": "stocks/INTU.json"
+    },
+    {
+      "symbol": "HON",
+      "name": "Honeywell International, Inc.",
+      "from": "1970-01-02",
+      "to": "2026-12-24",
+      "sessions": 14368,
+      "file": "stocks/HON.json"
+    },
+    {
+      "symbol": "ORLY",
+      "name": "O'Reilly Automotive, Inc.",
+      "from": "1993-04-23",
+      "to": "2026-12-24",
+      "sessions": 8477,
+      "file": "stocks/ORLY.json"
+    },
+    {
+      "symbol": "DDOG",
+      "name": "Datadog, Inc.",
+      "from": "2019-09-19",
+      "to": "2026-12-24",
+      "sessions": 1827,
+      "file": "stocks/DDOG.json"
+    },
+    {
+      "symbol": "MPWR",
+      "name": "Monolithic Power Systems, Inc.",
+      "from": "2004-11-19",
+      "to": "2026-12-24",
+      "sessions": 5559,
+      "file": "stocks/MPWR.json"
+    },
+    {
+      "symbol": "AEP",
+      "name": "American Electric Power Company, Inc.",
+      "from": "1970-01-02",
+      "to": "2026-12-24",
+      "sessions": 14368,
+      "file": "stocks/AEP.json"
+    },
+    {
+      "symbol": "NXPI",
+      "name": "NXP Semiconductors N.V.",
+      "from": "2010-08-06",
+      "to": "2026-12-24",
+      "sessions": 4122,
+      "file": "stocks/NXPI.json"
+    },
+    {
+      "symbol": "KMB",
+      "name": "Kimberly-Clark Corp.",
+      "from": "1980-03-17",
+      "to": "2026-12-24",
+      "sessions": 11790,
+      "file": "stocks/KMB.json"
+    },
+    {
+      "symbol": "ROST",
+      "name": "Ross Stores Inc",
+      "from": "1985-08-08",
+      "to": "2026-12-24",
+      "sessions": 10425,
+      "file": "stocks/ROST.json"
+    },
+    {
+      "symbol": "FAST",
+      "name": "Fastenal Co",
+      "from": "1987-08-20",
+      "to": "2026-12-24",
+      "sessions": 9912,
+      "file": "stocks/FAST.json"
+    },
+    {
+      "symbol": "IDXX",
+      "name": "Idexx Laboratories Inc",
+      "from": "1991-06-21",
+      "to": "2026-12-24",
+      "sessions": 8942,
+      "file": "stocks/IDXX.json"
+    },
+    {
+      "symbol": "LITE",
+      "name": "Lumentum Holdings Inc.",
+      "from": "2015-07-23",
+      "to": "2026-12-24",
+      "sessions": 2874,
+      "file": "stocks/LITE.json"
+    },
+    {
+      "symbol": "PCAR",
+      "name": "Paccar Inc",
+      "from": "1980-03-17",
+      "to": "2026-12-24",
+      "sessions": 11790,
+      "file": "stocks/PCAR.json"
+    },
+    {
+      "symbol": "XEL",
+      "name": "Xcel Energy, Inc.",
+      "from": "1973-02-21",
+      "to": "2026-12-24",
+      "sessions": 13576,
+      "file": "stocks/XEL.json"
+    },
+    {
+      "symbol": "CCEP",
+      "name": "Coca-Cola Europacific Partners plc",
+      "from": "1986-11-24",
+      "to": "2026-12-24",
+      "sessions": 10098,
+      "file": "stocks/CCEP.json"
+    },
+    {
+      "symbol": "FANG",
+      "name": "Diamondback Energy, Inc.",
+      "from": "2012-10-12",
+      "to": "2026-12-24",
+      "sessions": 3570,
+      "file": "stocks/FANG.json"
+    },
+    {
+      "symbol": "BKR",
+      "name": "Baker Hughes Company",
+      "from": "1987-04-06",
+      "to": "2026-12-24",
+      "sessions": 10007,
+      "file": "stocks/BKR.json"
+    },
+    {
+      "symbol": "KDP",
+      "name": "Keurig Dr Pepper Inc.",
+      "from": "2008-05-07",
+      "to": "2026-12-24",
+      "sessions": 4689,
+      "file": "stocks/KDP.json"
+    },
+    {
+      "symbol": "PYPL",
+      "name": "PayPal Holdings, Inc.",
+      "from": "2015-07-06",
+      "to": "2026-12-24",
+      "sessions": 2887,
+      "file": "stocks/PYPL.json"
+    },
+    {
+      "symbol": "EXC",
+      "name": "Exelon Corporation",
+      "from": "1973-05-02",
+      "to": "2026-12-24",
+      "sessions": 13527,
+      "file": "stocks/EXC.json"
+    },
+    {
+      "symbol": "ADSK",
+      "name": "Autodesk Inc",
+      "from": "1985-06-28",
+      "to": "2026-12-24",
+      "sessions": 10453,
+      "file": "stocks/ADSK.json"
+    },
+    {
+      "symbol": "FER",
+      "name": "Ferrovial N.V.",
+      "from": "2012-08-13",
+      "to": "2026-12-24",
+      "sessions": 3613,
+      "file": "stocks/FER.json"
+    },
+    {
+      "symbol": "ROP",
+      "name": "Roper Technologies, Inc.",
+      "from": "1992-02-13",
+      "to": "2026-12-24",
+      "sessions": 8778,
+      "file": "stocks/ROP.json"
+    },
+    {
+      "symbol": "TRI",
+      "name": "Thomson Reuters Corporation",
+      "from": "2002-06-12",
+      "to": "2026-12-24",
+      "sessions": 6175,
+      "file": "stocks/TRI.json"
+    },
+    {
+      "symbol": "PAYX",
+      "name": "Paychex Inc",
+      "from": "1983-08-26",
+      "to": "2026-12-24",
+      "sessions": 10918,
+      "file": "stocks/PAYX.json"
+    },
+    {
+      "symbol": "WDAY",
+      "name": "Workday, Inc.",
+      "from": "2012-10-12",
+      "to": "2026-12-24",
+      "sessions": 3570,
+      "file": "stocks/WDAY.json"
+    },
+    {
+      "symbol": "TTWO",
+      "name": "Take-Two Interactive Software Inc",
+      "from": "1997-04-15",
+      "to": "2026-12-24",
+      "sessions": 7472,
+      "file": "stocks/TTWO.json"
+    },
+    {
+      "symbol": "RKLB",
+      "name": "Rocket Lab Corporation",
+      "from": "2020-11-24",
+      "to": "2026-12-24",
+      "sessions": 1528,
+      "file": "stocks/RKLB.json"
+    },
+    {
+      "symbol": "ALAB",
+      "name": "Astera Labs, Inc.",
+      "from": "2024-03-20",
+      "to": "2026-12-24",
+      "sessions": 695,
+      "file": "stocks/ALAB.json"
+    },
+    {
+      "symbol": "GEHC",
+      "name": "GE HealthCare Technologies Inc.",
+      "from": "2022-12-15",
+      "to": "2026-12-24",
+      "sessions": 1010,
+      "file": "stocks/GEHC.json"
+    },
+    {
+      "symbol": "AXON",
+      "name": "Axon Enterprise, Inc.",
+      "from": "2001-06-19",
+      "to": "2026-12-24",
+      "sessions": 6418,
+      "file": "stocks/AXON.json"
+    },
+    {
+      "symbol": "TER",
+      "name": "Teradyne, Inc.",
+      "from": "1973-02-21",
+      "to": "2026-12-24",
+      "sessions": 13576,
+      "file": "stocks/TER.json"
+    },
+    {
+      "symbol": "CPRT",
+      "name": "Copart Inc",
+      "from": "1994-03-17",
+      "to": "2026-12-24",
+      "sessions": 8249,
+      "file": "stocks/CPRT.json"
+    },
+    {
+      "symbol": "MSTR",
+      "name": "Strategy Inc",
+      "from": "1998-06-11",
+      "to": "2026-12-24",
+      "sessions": 7180,
+      "file": "stocks/MSTR.json"
+    },
+    {
+      "symbol": "NBIS",
+      "name": "Nebius Group N.V.",
+      "from": "2024-10-21",
+      "to": "2026-12-24",
+      "sessions": 547,
+      "file": "stocks/NBIS.json"
+    },
+    {
+      "symbol": "BRK.B",
+      "name": "Berkshire Hathaway Class B",
+      "from": "1996-05-09",
+      "to": "2026-12-24",
+      "sessions": 7707,
+      "file": "stocks/BRK.B.json"
+    },
+    {
+      "symbol": "LLY",
+      "name": "Eli Lilly & Co.",
+      "from": "1972-06-01",
+      "to": "2026-12-24",
+      "sessions": 13756,
+      "file": "stocks/LLY.json"
+    },
+    {
+      "symbol": "V",
+      "name": "VISA Inc.",
+      "from": "2008-03-19",
+      "to": "2026-12-24",
+      "sessions": 4723,
+      "file": "stocks/V.json"
+    },
+    {
+      "symbol": "JPM",
+      "name": "JPMorgan Chase & Co.",
+      "from": "1980-03-17",
+      "to": "2026-12-24",
+      "sessions": 11790,
+      "file": "stocks/JPM.json"
+    },
+    {
+      "symbol": "XOM",
+      "name": "ExxonMobil Holdings Corporation",
+      "from": "1970-01-02",
+      "to": "2026-12-24",
+      "sessions": 14368,
+      "file": "stocks/XOM.json"
+    }
+  ]
+}
