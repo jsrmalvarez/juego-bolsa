@@ -4,10 +4,12 @@ Prototipo de Financial Transurfing: el jugador ve un gráfico de velas anónimo 
 
 Al empezar hay 250 sesiones visibles, 10.000 USD y 0 acciones. Cada turno avanza una sesión:
 
-- **Comprar** 1, 10 o 100: se opera al precio de **apertura**. Si no hay efectivo, se compra el máximo posible.
-- **Vender** 1, 10 o 100: se opera al precio de **cierre**.
+- **Comprar** 1, 10, 100 o MAX: se opera al precio de **apertura**. Si no hay efectivo, se compra el máximo posible.
+- **Vender** 1, 10, 100 o MAX: se opera al precio de **cierre**.
 - **HOLD**: solo pasa el turno.
-- **ME RINDO**: liquida la cartera y revela la acción.
+- **Agotar Sesiones**: equivale a pulsar HOLD hasta que se acaban las sesiones; entonces se liquida y se revela la acción.
+
+Al terminar se compara la ganancia con la de comprar el máximo en el primer turno y mantener hasta el último cierre de esa partida.
 
 Los precios se normalizan al inicio: el último cierre visible vale 100.
 
@@ -40,6 +42,14 @@ npm run dev
 npm test
 npm run build
 ```
+
+## Publicación
+
+El juego se publica en GitHub Pages:
+
+https://jsrmalvarez.github.io/juego-bolsa/
+
+Cada push a `master` construye la web y la despliega con el workflow `.github/workflows/deploy-pages.yml`.
 
 ## Notas
 

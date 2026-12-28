@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import {
   buy,
+  buyAndHoldBenchmark,
+  exhaustSessions,
   finishGame,
   hold,
-  markToMarket,
+  MAX_ORDER,
   normalizeBars,
   pickWindow,
+  playerProfit,
   sell,
   startGame,
-  surrender,
 } from '../src/game/engine'
 import { LOOKBACK_SESSIONS, PLAY_SESSIONS, START_CASH, WINDOW_SESSIONS, type RawBar } from '../src/game/types'
 
@@ -138,7 +140,36 @@ describe('partida', () => {
     expect(game.visibleCount).toBe(WINDOW_SESSIONS)
   })
 
-  it('ME RINDO liquida la cartera', () => {
+  it('MAX compra el máximo asequible y MAX vende todas las acciones', () => {
+    const game = startGame({
+      symbol: 'TEST',
+      name: 'Test',
+      series: series(WINDOW_SESSIONS),
+      random: () => 0,
+    })
+    const open = game.bars[LOOKBACK_SESSIONS]!.open
+    const bought = buy(game, MAX_ORDER, { none: 'no', bought: () => 'ok' })
+    expect(bought.shares).toBe(Math.floor(START_CASH / open + 1e-9))
+    const sold = sell(bought, MAX_ORDER, { none: 'no', sold: () => 'ok' })
+    expect(sold.shares).toBe(0)
+  })
+
+  it('compara el resultado con comprar MAX y hacer HOLD', () => {
+    let game = startGame({
+      symbol: 'TEST',
+      name: 'Test',
+      series: series(WINDOW_SESSIONS),
+      random: () => 0,
+    })
+    game = buy(game, MAX_ORDER, { none: 'no', bought: () => 'ok' })
+    game = hold(game, 'hold')
+    const done = exhaustSessions(game, 'fin')
+    const benchmark = buyAndHoldBenchmark(done)
+    expect(playerProfit(done)).toBe(benchmark.profit)
+    expect(done.endCash).toBe(benchmark.endCash)
+  })
+
+  it('Agotar Sesiones hace HOLD hasta el final y liquida', () => {
     let game = startGame({
       symbol: 'TEST',
       name: 'Test',
@@ -146,11 +177,12 @@ describe('partida', () => {
       random: () => 0,
     })
     game = buy(game, 10, { none: 'no', bought: () => 'ok' })
-    const value = markToMarket(game)
-    const done = surrender(game, 'fin')
+    const done = exhaustSessions(game, 'agotadas')
     expect(done.status).toBe('finished')
     expect(done.shares).toBe(0)
-    expect(done.endCash).toBe(value)
-    expect(finishGame(game).endCash).toBe(value)
+    expect(done.visibleCount).toBe(WINDOW_SESSIONS)
+    expect(done.sessionsLeft).toBe(0)
+    expect(done.endCash).toBe(done.cash)
+    expect(finishGame(game).visibleCount).toBe(game.visibleCount)
   })
 })

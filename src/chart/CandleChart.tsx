@@ -48,6 +48,7 @@ export function CandleChart({ bars, ariaLabel }: CandleChartProps) {
   const hostRef = useRef<HTMLDivElement | null>(null)
   const chartRef = useRef<IChartApi | null>(null)
   const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null)
+  const prevCountRef = useRef(0)
 
   useEffect(() => {
     const host = hostRef.current
@@ -59,6 +60,7 @@ export function CandleChart({ bars, ariaLabel }: CandleChartProps) {
         background: { type: ColorType.Solid, color: COLORS.background },
         textColor: COLORS.text,
         fontFamily: 'Lato, system-ui, sans-serif',
+        attributionLogo: false,
       },
       grid: {
         vertLines: { color: COLORS.grid },
@@ -80,8 +82,8 @@ export function CandleChart({ bars, ariaLabel }: CandleChartProps) {
       },
       timeScale: {
         borderVisible: false,
-        fixLeftEdge: true,
-        fixRightEdge: true,
+        fixLeftEdge: false,
+        fixRightEdge: false,
         tickMarkFormatter: (time: Time) => {
           const index = sessionIndex(time)
           return index === null ? '' : `S${index}`
@@ -109,6 +111,7 @@ export function CandleChart({ bars, ariaLabel }: CandleChartProps) {
       wickDownColor: COLORS.down,
     })
 
+    chart.applyOptions({ layout: { attributionLogo: false } })
     chartRef.current = chart
     seriesRef.current = series
 
@@ -116,6 +119,7 @@ export function CandleChart({ bars, ariaLabel }: CandleChartProps) {
       chart.remove()
       chartRef.current = null
       seriesRef.current = null
+      prevCountRef.current = 0
     }
   }, [])
 
@@ -123,6 +127,11 @@ export function CandleChart({ bars, ariaLabel }: CandleChartProps) {
     const series = seriesRef.current
     const chart = chartRef.current
     if (!series || !chart) return
+
+    const timeScale = chart.timeScale()
+    const previousCount = prevCountRef.current
+    const nextCount = bars.length
+    const previousRange = timeScale.getVisibleLogicalRange()
 
     series.setData(
       bars.map((bar, index) => ({
@@ -133,7 +142,26 @@ export function CandleChart({ bars, ariaLabel }: CandleChartProps) {
         close: bar.close,
       })),
     )
-    chart.timeScale().fitContent()
+
+    if (previousCount === 0 || nextCount < previousCount || !previousRange) {
+      timeScale.fitContent()
+    } else if (nextCount > previousCount) {
+      const lastIndex = nextCount - 1
+      const lastVisible =
+        lastIndex >= previousRange.from && lastIndex <= previousRange.to
+      if (lastVisible) {
+        timeScale.setVisibleLogicalRange(previousRange)
+      } else {
+        const span = previousRange.to - previousRange.from
+        const to = lastIndex + 1
+        timeScale.setVisibleLogicalRange({
+          from: to - span,
+          to,
+        })
+      }
+    }
+
+    prevCountRef.current = nextCount
   }, [bars])
 
   return <div className="chart-host" ref={hostRef} role="img" aria-label={ariaLabel} />

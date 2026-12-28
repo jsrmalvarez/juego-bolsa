@@ -39,13 +39,14 @@
 html,
 body {
   margin: 0;
-  min-height: 100%;
+  height: 100%;
 }
 
 body {
   font-family: var(--font-sans);
   color: var(--ink);
   background: var(--bg);
+  overflow: hidden;
 }
 
 button {
@@ -53,23 +54,26 @@ button {
 }
 
 #root {
-  min-height: 100vh;
+  height: 100%;
 }
 
 .shell {
-  width: min(1120px, calc(100% - 2rem));
+  width: min(1120px, calc(100% - 1.25rem));
+  height: 100dvh;
   margin: 0 auto;
-  padding: 2.5rem 0 2rem;
+  padding: 0.65rem 0 0.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
-  min-height: 100vh;
+  gap: 0.45rem;
+  min-height: 0;
+  overflow: hidden;
 }
 
-.hero {
+.masthead {
   display: grid;
-  justify-items: center;
-  animation: rise 0.7s ease both;
+  grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 1.4fr);
+  gap: 0.85rem 1.25rem;
+  align-items: center;
 }
 
 .brand {
@@ -79,10 +83,10 @@ button {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.28em;
   line-height: 1;
-  font-size: clamp(2.1rem, 5vw, 3rem);
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
 }
 
 .brand-financial {
@@ -106,33 +110,37 @@ button {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 1.25rem;
-  display: grid;
-  gap: 1.25rem;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+  min-height: 0;
   animation: rise 0.8s ease 0.08s both;
 }
 
 .intro h2 {
-  margin: 0 0 0.4rem;
-  font-size: 1.25rem;
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
   font-weight: 600;
 }
 
 .intro p {
   margin: 0;
   color: var(--ink-muted);
-  line-height: 1.45;
+  line-height: 1.35;
+  font-size: 0.92rem;
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .stat {
-  padding: 0.85rem 0.95rem;
-  border-radius: 14px;
+  padding: 0.5rem 0.7rem;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.55);
   border: 1px solid var(--line);
 }
@@ -146,21 +154,121 @@ button {
   color: var(--ink-muted);
 }
 
+.stat-label-help {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.help-tip {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: help;
+  padding: 0;
+}
+
+.help-tip:focus-visible {
+  outline: 2px solid var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.help-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 0.45rem);
+  left: 0;
+  z-index: 8;
+  width: min(280px, 70vw);
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: var(--shadow);
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.stat-label-help:hover .help-tooltip,
+.stat-label-help:focus-within .help-tooltip {
+  display: block;
+}
+
 .stat dd {
-  margin: 0.35rem 0 0;
-  font-size: 1.05rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.98rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
+.stat-portfolio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+}
+
+.stat-portfolio .pnl {
+  font-size: 0.92rem;
+}
+
+.stat-sessions dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stat-sessions .exhaust {
+  border: 1px solid rgba(155, 44, 44, 0.28);
+  background: #fff;
+  color: var(--danger);
+  border-radius: 10px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stat-sessions .exhaust:hover {
+  background: rgba(155, 44, 44, 0.08);
+}
+
+.pnl-pos {
+  color: var(--brand);
+}
+
+.pnl-neg {
+  color: var(--danger);
+}
+
 .chart-wrap {
   position: relative;
-  min-height: 420px;
-  height: clamp(420px, 55vh, 560px);
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
   border-radius: 16px;
   overflow: hidden;
   background: #fff;
   border: 1px solid var(--line);
+}
+
+#tv-attr-logo,
+.chart-host a[href*='tradingview.com'] {
+  display: none !important;
 }
 
 .chart-host {
@@ -186,81 +294,124 @@ button {
 
 .action-note {
   margin: 0;
+  min-height: 1.45em;
   color: var(--ink-muted);
+}
+
+.action-note strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
+  gap: 0.65rem;
+  align-items: flex-end;
 }
 
 .action-group {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  align-items: center;
-  padding: 0.35rem 0.45rem 0.35rem 0.75rem;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: stretch;
+  padding: 0.4rem 0.5rem 0.5rem;
   border: 1px solid var(--line);
   border-radius: 14px;
 }
 
 .action-group span {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  margin-right: 0.2rem;
 }
 
-.actions button {
+.action-qty {
+  display: grid;
+  grid-template-columns: repeat(2, 3.5rem);
+  grid-auto-rows: 2.55rem;
+  gap: 0.4rem;
+}
+
+.actions .action-qty button {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.actions button,
+.modal button.hold {
   border: 1px solid var(--line);
   background: #fff;
   color: var(--ink);
   border-radius: 12px;
-  padding: 0.65rem 0.9rem;
+  padding: 0.55rem 0.8rem;
   cursor: pointer;
 }
 
-.actions button:hover {
+.actions button:hover,
+.modal button.hold:hover {
   border-color: var(--brand);
   background: var(--brand-soft);
 }
 
-.actions button.hold {
+.actions button:focus-visible,
+.modal button.hold:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.actions button.hold,
+.modal button.hold {
   background: var(--brand);
   border-color: var(--brand);
   color: #fff;
   font-weight: 600;
 }
 
-.actions button.surrender {
-  margin-left: auto;
-  color: var(--danger);
-  border-color: rgba(155, 44, 44, 0.28);
+.modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(21, 32, 41, 0.38);
 }
 
-.reveal {
+.modal {
+  width: min(760px, 100%);
+  max-height: calc(100vh - 2.5rem);
+  overflow: visible;
   display: grid;
   gap: 1rem;
+  padding: 1.35rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-.reveal h2 {
+.modal h2 {
   margin: 0;
   font-size: 1.15rem;
 }
 
-.reveal .stats {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.modal .stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .footer {
-  margin-top: auto;
-  padding-top: 0.5rem;
+  margin: 0;
+  padding: 0 0.15rem;
   color: var(--ink-muted);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
+  line-height: 1.3;
   animation: rise 0.9s ease 0.12s both;
 }
 
@@ -277,21 +428,48 @@ button {
 
 @media (max-width: 720px) {
   .shell {
-    width: min(100% - 1.25rem, 1120px);
-    padding-top: 1.75rem;
+    width: min(100% - 0.75rem, 1120px);
+    padding: 0.4rem 0 0.35rem;
+  }
+
+  .panel {
+    padding: 0.65rem 0.7rem;
+    gap: 0.5rem;
+  }
+
+  .masthead {
+    grid-template-columns: minmax(7.5rem, 0.85fr) minmax(0, 1.35fr);
+    gap: 0.55rem;
+  }
+
+  .brand {
+    font-size: clamp(1.2rem, 5.4vw, 1.55rem);
+  }
+
+  .intro h2 {
+    font-size: 0.95rem;
+  }
+
+  .intro p {
+    font-size: 0.78rem;
+    line-height: 1.3;
   }
 
   .stats,
-  .reveal .stats {
+  .modal .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .chart-wrap {
-    min-height: 320px;
-    height: 360px;
+  .stat {
+    padding: 0.4rem 0.55rem;
   }
 
-  .actions button.surrender {
-    margin-left: 0;
+  .stat dd {
+    font-size: 0.9rem;
+  }
+
+  .action-qty {
+    grid-template-columns: repeat(2, 3.15rem);
+    grid-auto-rows: 2.4rem;
   }
 }

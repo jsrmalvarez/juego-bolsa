@@ -168,9 +168,17 @@ export function sell(state: GameState, requested: number, messages: {
   )
 }
 
-export function surrender(state: GameState, message: string): GameState {
+/** Avanza con HOLD hasta agotar las sesiones y liquida al último cierre. */
+export function exhaustSessions(state: GameState, message: string): GameState {
   if (state.status !== 'playing') return state
-  return finishGame(state, message)
+  let next = state
+  while (next.status === 'playing') {
+    next = hold(next, message)
+  }
+  return {
+    ...next,
+    lastMessage: message,
+  }
 }
 
 export function visibleBars(state: GameState): Bar[] {
@@ -190,4 +198,46 @@ export function playRange(state: GameState): { from: string; to: string } | null
     from: state.bars[state.lookback]!.date,
     to: state.bars[state.visibleCount - 1]!.date,
   }
+}
+
+export const MAX_ORDER = Number.MAX_SAFE_INTEGER
+
+export interface BuyAndHoldResult {
+  shares: number
+  buyPrice: number | null
+  endPrice: number | null
+  endCash: number
+  profit: number
+}
+
+/** Compra el máximo en la primera sesión jugable y mantiene hasta el último cierre visible. */
+export function buyAndHoldBenchmark(state: GameState): BuyAndHoldResult {
+  const startCash = state.startCash
+  if (state.visibleCount <= state.lookback) {
+    return {
+      shares: 0,
+      buyPrice: null,
+      endPrice: null,
+      endCash: startCash,
+      profit: 0,
+    }
+  }
+
+  const buyPrice = state.bars[state.lookback]!.open
+  const endPrice = lastVisible(state).close
+  const shares = buyPrice > 0 ? Math.floor(startCash / buyPrice + 1e-9) : 0
+  const leftover = roundMoney(startCash - shares * buyPrice)
+  const endCash = roundMoney(leftover + shares * endPrice)
+  return {
+    shares,
+    buyPrice,
+    endPrice,
+    endCash,
+    profit: roundMoney(endCash - startCash),
+  }
+}
+
+export function playerProfit(state: GameState): number {
+  const endCash = state.endCash ?? markToMarket(state)
+  return roundMoney(endCash - state.startCash)
 }
