@@ -17,6 +17,13 @@ import {
 import type { CatalogFile, GameState } from './game/types'
 import { WINDOW_SESSIONS } from './game/types'
 import { labels } from './labels/es_ES'
+import {
+  achievementShareText,
+  facebookShareUrl,
+  whatsappCommunityUrl,
+  xShareUrl,
+  YOUTUBE_SUBSCRIBE_URL,
+} from './share'
 
 function formatUsd(value: number): string {
   return new Intl.NumberFormat('es-ES', {
@@ -74,6 +81,42 @@ function ProfitValue({ amount, startCash }: { amount: number; startCash: number 
   )
 }
 
+function formatGain(amount: number, startCash: number): string {
+  const pct = startCash === 0 ? 0 : (amount / startCash) * 100
+  return `${formatSignedUsd(amount)} (${formatSignedPct(pct)})`
+}
+
+function SocialIcon({ network }: { network: 'x' | 'instagram' | 'facebook' }) {
+  if (network === 'x') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L2.25 2.25h6.969l4.256 5.672L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"
+        />
+      </svg>
+    )
+  }
+  if (network === 'instagram') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9A4.5 4.5 0 0 1 16.5 21h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9zm9.15 1.35a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1zM12 8.1A3.9 3.9 0 1 1 8.1 12 3.9 3.9 0 0 1 12 8.1zm0 1.8A2.1 2.1 0 1 0 14.1 12 2.1 2.1 0 0 0 12 9.9z"
+        />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M14.5 8.5V6.9c0-.7.5-1.1 1.2-1.1H17V3h-2.2C12.4 3 11 4.6 11 7v1.5H9v2.8h2V21h3.5v-9.7h2.3l.4-2.8h-2.7z"
+      />
+    </svg>
+  )
+}
+
 function QtyButtons({
   prefix,
   onPick,
@@ -100,6 +143,7 @@ export default function App() {
   const [game, setGame] = useState<GameState | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [error, setError] = useState<string | null>(null)
+  const [instagramNote, setInstagramNote] = useState<string | null>(null)
 
   const playable = useMemo(
     () => (catalog?.stocks ?? []).filter((stock) => stock.sessions >= WINDOW_SESSIONS),
@@ -120,6 +164,7 @@ export default function App() {
       const meta = pickStock(playableStocks)
       const { bars } = await loadStock(meta)
       setGame(startGame({ symbol: meta.symbol, name: meta.name, series: bars }))
+      setInstagramNote(null)
       setStatus('ready')
     } catch {
       setStatus('error')
@@ -161,6 +206,22 @@ export default function App() {
     game && game.startCash !== 0
       ? ((portfolioValue - game.startCash) / game.startCash) * 100
       : 0
+  const vsBenchmark = (profit ?? 0) - (benchmark?.profit ?? 0)
+  const shareText =
+    game && finished
+      ? achievementShareText(formatGain(vsBenchmark, game.startCash))
+      : ''
+
+  async function shareOnInstagram() {
+    if (!shareText) return
+    try {
+      await navigator.clipboard.writeText(shareText)
+      setInstagramNote(labels.instagramCopied)
+    } catch {
+      setInstagramNote(shareText)
+    }
+    window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer')
+  }
 
   function onBuy(qty: number) {
     if (!game) return
@@ -341,6 +402,58 @@ export default function App() {
                 </dd>
               </div>
             </dl>
+            <div className="modal-cta">
+              <a
+                className="community-link"
+                href={whatsappCommunityUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {labels.joinCommunity}
+              </a>
+              <a
+                className="yt-subscribe"
+                href={YOUTUBE_SUBSCRIBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {labels.youtubeChannel}
+              </a>
+              <nav className="social-share" aria-label={labels.shareAchievement}>
+                <a
+                  className="social-share-btn social-x"
+                  href={xShareUrl(shareText)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={labels.shareOnX}
+                  title={labels.shareOnX}
+                >
+                  <SocialIcon network="x" />
+                </a>
+                <button
+                  type="button"
+                  className="social-share-btn social-instagram"
+                  aria-label={labels.shareOnInstagram}
+                  title={labels.shareOnInstagram}
+                  onClick={() => {
+                    void shareOnInstagram()
+                  }}
+                >
+                  <SocialIcon network="instagram" />
+                </button>
+                <a
+                  className="social-share-btn social-facebook"
+                  href={facebookShareUrl(shareText)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={labels.shareOnFacebook}
+                  title={labels.shareOnFacebook}
+                >
+                  <SocialIcon network="facebook" />
+                </a>
+              </nav>
+              {instagramNote ? <p className="share-note">{instagramNote}</p> : null}
+            </div>
             <button
               type="button"
               className="hold"
